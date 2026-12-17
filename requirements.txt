@@ -1,0 +1,4 @@
+# 上位机运行依赖
+pyserial>=3.5
+numpy>=1.24
+opencv-python>=4.8
