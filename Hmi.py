@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 淘晶驰(TJC)串口屏显示封装（可选）
-仅当给定了串口屏所在端口时启用；任务码文本写入 t0 控件，格式如 "213+123"。
+仅当给定了串口屏所在端口时启用；任务码文本写入 t0 控件，格式如 213+123。
 如果显示由下位机或其他方式完成，保持 port=None 即可。
 """
 
@@ -33,7 +33,7 @@ class HmiDisplay:
             return False
 
     def show_task(self, task0, task1):
-        """显示任务码，如 [2,1,3],[1,2,3] -> t0.txt=\"213+123\""""
+        """显示任务码，例如任务列表 [2,1,3],[1,2,3] 显示为 213+123"""
         code = "".join(str(c) for c in task0) + "+" + "".join(str(c) for c in task1)
         print(f"[Hmi] 显示任务码: {code}")
         return self._send(f'{self.widget}.txt="{code}"')
